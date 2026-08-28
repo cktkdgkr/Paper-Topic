@@ -1,0 +1,42 @@
+{
+  "last_run_date": "2026-08-28",
+  "last_run_weekday": "Friday",
+  "last_run_utc": "2026-08-28T12:30:15Z",
+  "mode": "bootstrap",
+  "papers_total": 349,
+  "ideas_total": 14,
+  "processed_doi_cursor": [
+    "10.1038/s41467-026-76740-9"
+  ],
+  "quality_gates_passed": "12/12",
+  "steps": [
+    {
+      "step": "1차 선별",
+      "ok": true
+    },
+    {
+      "step": "전문 확보 사다리",
+      "ok": true
+    },
+    {
+      "step": "구조화 정독",
+      "ok": true
+    },
+    {
+      "step": "아이디어 브리핑 준비",
+      "ok": true
+    },
+    {
+      "step": "보고서(Word)",
+      "ok": true
+    },
+    {
+      "step": "보고서(PowerPoint)",
+      "ok": true
+    },
+    {
+      "step": "알림 발송",
+      "ok": true
+    }
+  ]
+}

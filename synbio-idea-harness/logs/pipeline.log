@@ -21,3 +21,45 @@
 [2026-08-28T07:28:31Z] A4_ideator: {"brief": "/home/user/Paper-Topic/synbio-idea-harness/data/kb/ideation_brief.json", "papers": 349, "domains_analyzed": 6, "saturated_topics": 26, "target": [12, 15]}
 [2026-08-28T12:15:01Z] A4_ideator: {"submitted": 14, "accepted": 14, "rejected": 0, "cross_domain": 12}
 [2026-08-28T12:15:21Z] A4_ideator: {"submitted": 14, "accepted": 14, "rejected": 0, "cross_domain": 12}
+[2026-08-28T12:27:39Z] A5_verifier: {"verified": 14, "distribution": {"상": 3, "중": 9, "하": 2}}
+[2026-08-28T12:27:55Z] A5_verifier: {"verified": 14, "distribution": {"상": 3, "중": 9, "하": 2}}
+[2026-08-28T12:28:10Z] A6_reporter: Word 보고서 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.docx (폰트 Malgun Gothic)
+[2026-08-28T12:28:11Z] A6_reporter: 한글 폰트 이름으로 Malgun Gothic 을 지정한다. 이 서버에 설치된 후보: ['NanumGothic', 'Noto Sans CJK KR']. 서버 설치 여부와 무관하게 사용자의 컴퓨터에서 올바르게 표시된다.
+[2026-08-28T12:28:11Z] A6_reporter: PowerPoint 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.pptx (24장, 폰트 Malgun Gothic)
+[2026-08-28T12:28:25Z] A7_notifier: github_issue 실패 → 다음 경로로 우회: GitHub Issue 생성 실패 403: {"message":"GitHub access is not enabled for this session. An org admin must connect the Claude GitHub App for this organization.","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}
+[2026-08-28T12:28:25Z] A7_notifier: 모든 발송 경로 실패 → 파일 시뮬레이션으로 우회: [{'channel': 'github_issue', 'error': 'GitHub Issue 생성 실패 403: {"message":"GitHub access is not enabled for this session. An org admin must connect the Claude GitHub App for this organization.","documentation_url":"https://docs.anthropic.c'}]
+[2026-08-28T12:28:42Z] A0_orchestrator: 실행 시작 today=2026-08-28(Friday) mode=bootstrap
+[2026-08-28T12:28:42Z] A2_screener: {"screened_total": 349, "kept": 349, "excluded": 0, "unprocessed_remaining": 0, "tier_distribution": {"3": 307, "2": 42}}
+[2026-08-28T12:28:42Z] A0_orchestrator: 1차 선별 시도 1: 통과
+[2026-08-28T12:28:42Z] A2_fulltext: 사다리 대상 0건 (tier>=2, 미시도)
+[2026-08-28T12:28:42Z] A2_fulltext: 경로별 성공 분포: {}
+[2026-08-28T12:28:43Z] A0_orchestrator: 전문 확보 사다리 시도 1: 통과
+[2026-08-28T12:28:43Z] A2_extractor: {"tier1": 0, "tier2": 42, "tier3": 307, "filled_from_abstract": 0, "unknown_fields": 0, "honesty_flags": 0, "unprocessed_remaining": 0}
+[2026-08-28T12:28:43Z] A0_orchestrator: 구조화 정독 시도 1: 통과
+[2026-08-28T12:28:43Z] A4_ideator: {"brief": "/home/user/Paper-Topic/synbio-idea-harness/data/kb/ideation_brief.json", "papers": 349, "domains_analyzed": 6, "saturated_topics": 26, "target": [12, 15]}
+[2026-08-28T12:28:43Z] A0_orchestrator: 아이디어 브리핑 준비 시도 1: 통과
+[2026-08-28T12:28:43Z] A0_orchestrator: 여기서 A4(아이디어 생성)와 A5(신뢰도 검증)를 서브에이전트로 호출한다. 두 담당은 서로 다른 세션에서 독립 실행되며, A5는 A4의 추론 과정을 보지 않는다. 각 담당의 산출물은 ideate.py --ingest / verify.py --ingest 로 검수 후 대장에 오른다.
+[2026-08-28T12:28:45Z] A6_reporter: Word 보고서 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.docx (폰트 Malgun Gothic)
+[2026-08-28T12:28:45Z] A0_orchestrator: 보고서(Word) 시도 1: 통과
+[2026-08-28T12:28:45Z] A6_reporter: 한글 폰트 이름으로 Malgun Gothic 을 지정한다. 이 서버에 설치된 후보: ['NanumGothic', 'Noto Sans CJK KR']. 서버 설치 여부와 무관하게 사용자의 컴퓨터에서 올바르게 표시된다.
+[2026-08-28T12:28:45Z] A6_reporter: PowerPoint 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.pptx (14장, 폰트 Malgun Gothic)
+[2026-08-28T12:28:45Z] A0_orchestrator: 보고서(PowerPoint) 시도 1: 통과
+[2026-08-28T12:28:46Z] A0_orchestrator: 알림 발송 시도 1: 통과
+[2026-08-28T12:28:54Z] A5_verifier: {"verified": 14, "distribution": {"상": 3, "중": 9, "하": 2}}
+[2026-08-28T12:30:11Z] A0_orchestrator: 실행 시작 today=2026-08-28(Friday) mode=bootstrap
+[2026-08-28T12:30:12Z] A2_screener: {"screened_total": 349, "kept": 349, "excluded": 0, "unprocessed_remaining": 0, "tier_distribution": {"3": 307, "2": 42}}
+[2026-08-28T12:30:12Z] A0_orchestrator: 1차 선별 시도 1: 통과
+[2026-08-28T12:30:12Z] A2_fulltext: 사다리 대상 0건 (tier>=2, 미시도)
+[2026-08-28T12:30:12Z] A2_fulltext: 경로별 성공 분포: {}
+[2026-08-28T12:30:12Z] A0_orchestrator: 전문 확보 사다리 시도 1: 통과
+[2026-08-28T12:30:12Z] A2_extractor: {"tier1": 0, "tier2": 42, "tier3": 307, "filled_from_abstract": 0, "unknown_fields": 0, "honesty_flags": 0, "unprocessed_remaining": 0}
+[2026-08-28T12:30:12Z] A0_orchestrator: 구조화 정독 시도 1: 통과
+[2026-08-28T12:30:12Z] A4_ideator: {"brief": "/home/user/Paper-Topic/synbio-idea-harness/data/kb/ideation_brief.json", "papers": 349, "domains_analyzed": 6, "saturated_topics": 26, "target": [8, 12]}
+[2026-08-28T12:30:12Z] A0_orchestrator: 아이디어 브리핑 준비 시도 1: 통과
+[2026-08-28T12:30:12Z] A0_orchestrator: 여기서 A4(아이디어 생성)와 A5(신뢰도 검증)를 서브에이전트로 호출한다. 두 담당은 서로 다른 세션에서 독립 실행되며, A5는 A4의 추론 과정을 보지 않는다. 각 담당의 산출물은 ideate.py --ingest / verify.py --ingest 로 검수 후 대장에 오른다.
+[2026-08-28T12:30:14Z] A6_reporter: Word 보고서 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.docx (폰트 Malgun Gothic)
+[2026-08-28T12:30:14Z] A0_orchestrator: 보고서(Word) 시도 1: 통과
+[2026-08-28T12:30:14Z] A6_reporter: 한글 폰트 이름으로 Malgun Gothic 을 지정한다. 이 서버에 설치된 후보: ['NanumGothic', 'Noto Sans CJK KR']. 서버 설치 여부와 무관하게 사용자의 컴퓨터에서 올바르게 표시된다.
+[2026-08-28T12:30:15Z] A6_reporter: PowerPoint 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.pptx (24장, 폰트 Malgun Gothic)
+[2026-08-28T12:30:15Z] A0_orchestrator: 보고서(PowerPoint) 시도 1: 통과
+[2026-08-28T12:30:15Z] A0_orchestrator: 알림 발송 시도 1: 통과

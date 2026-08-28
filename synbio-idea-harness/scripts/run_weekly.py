@@ -14,8 +14,10 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -50,6 +52,38 @@ def run_step(name: str, argv: list[str], required_file: str | None = None,
     return {"step": name, "ok": False, "attempts": attempts}
 
 
+DEFER_PATTERN = re.compile(r"TODO|FIXME|NotImplementedError|나중에 구현|추후 구현|나중에 하겠")
+
+
+def scan_deferrals() -> list[str]:
+    """코드와 에이전트 프롬프트에 실제 지연 표현이 남아 있는지 검사한다.
+
+    주의: agents/*.md 의 머리말에는 0장 절대 규칙이 원문 그대로 복사되어 있다.
+    규칙 3 조항은 금지 대상 낱말들을 필연적으로 인용한다. 그 인용까지 위반으로
+    세면 규칙을 적어 두는 것 자체가 위반이 되어 버린다. 따라서 규칙 블록
+    (첫 '---' 구분선 앞)은 검사에서 제외하고 그 뒤의 본문만 검사한다.
+    이 검사기 자신의 패턴 정의 줄도 같은 이유로 제외한다.
+    """
+    hits: list[str] = []
+
+    for path in sorted(glob.glob(os.path.join(S.ROOT, "scripts", "*.py"))):
+        for n, line in enumerate(open(path, encoding="utf-8"), 1):
+            if "DEFER_PATTERN = " in line:
+                continue          # 이 검사기 자신의 패턴 정의
+            if DEFER_PATTERN.search(line):
+                hits.append(f"{os.path.relpath(path, S.ROOT)}:{n}:{line.strip()[:90]}")
+
+    for path in sorted(glob.glob(os.path.join(S.ROOT, "agents", "*.md"))):
+        text = open(path, encoding="utf-8").read()
+        marker = "\n---\n"
+        body = text.split(marker, 1)[1] if marker in text else text
+        offset = text[: len(text) - len(body)].count("\n")
+        for n, line in enumerate(body.splitlines(), offset + 1):
+            if DEFER_PATTERN.search(line):
+                hits.append(f"{os.path.relpath(path, S.ROOT)}:{n}:{line.strip()[:90]}")
+    return hits
+
+
 def quality_gates(today: str) -> dict:
     """6장 품질 게이트를 자동 자가 점검한다."""
     papers = S.read_jsonl(S.PAPERS_PATH)
@@ -61,12 +95,7 @@ def quality_gates(today: str) -> dict:
     docx = os.path.join(rdir, f"SynBio_주간보고서_{today}.docx")
     pptx = os.path.join(rdir, f"SynBio_주간보고서_{today}.pptx")
 
-    # 코드/보고서에 지연 표현이 남아 있는지 검사
-    defer = subprocess.run(
-        ["grep", "-rInE", r"TODO|FIXME|NotImplementedError|나중에 구현|추후 구현",
-         os.path.join(S.ROOT, "scripts"), os.path.join(S.ROOT, "agents")],
-        capture_output=True, text=True).stdout.strip()
-    defer_hits = [l for l in defer.splitlines() if l.strip()]
+    defer_hits = scan_deferrals()
 
     # 저작권 침해 사이트 언급 검사
     piracy = subprocess.run(

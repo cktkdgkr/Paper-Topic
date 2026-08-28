@@ -1,0 +1,45 @@
+
+=== A5_verifier run — 2026-08-28 ===
+[RULE 1] 날짜 확인: bash `date -u` = 2026-08-28 12:16:10 UTC / `date` = 2026-08-28 Friday. 기억이 아니라 셸에서 확인함. logs/date_check.log에 기록 완료.
+[RULE 2] 선행연구 재검색은 WebSearch로 수행, 최신 결과를 우선 반영함.
+[RULE 3] 14개 아이디어 전부 이번 실행에서 채점 완료. 미루거나 남긴 것 없음.
+
+[독립성 확인] 생성자(A4)의 추론 파일을 읽지 않았음을 확인한다.
+  - data/kb/ideas_generated.json : 읽지 않음
+  - data/kb/ideation_brief.json : 읽지 않음
+  - data/kb/analysis/* : 읽지 않음
+  - logs/a4_ideator_run.log : 읽지 않음
+  실제로 읽은 파일: data/kb/verification_packet.json (지정된 유일한 입력), data/kb/papers.jsonl (공유 지식베이스, 허용됨).
+
+[검증 대상] 14개 아이디어, 인용 DOI 고유 54개.
+  - evidence_dois에 등장한 DOI 54개 전부가 citation_ground_truth 및 papers.jsonl에 실재함(대소문자 차이만 존재). 조작된 DOI 없음.
+  - doi_status: 52건 derived_from_url, 2건 explicit. 모두 access_level=abstract_only.
+  - 본문에서 한 번도 쓰이지 않는 '유령 인용' 3건 발견: IDEA-03(10.1038/s41467-026-68620-z), IDEA-08(10.1038/s41467-025-58368-3, 주제 무관), IDEA-14(10.1038/s41467-026-74424-y).
+  - 초록 범위를 넘는 내부 정보를 읽은 척한 사례(claimed_unread_fulltext)는 발견되지 않음. 본문의 정성 서술은 대부분 papers.jsonl의 approach/limitation/unanswered_question 필드와 일치했다.
+  - 수치 검증: 16,000 / 53,000 M^-1 s^-1, 57배·104배, 40% / 27.75% / 26 kb / 11 kb, 3.7 g/L·39달러/g, 20% 미만, 2.8e-9, 99.89% / 53.40 / 51.90 g/L, 141.5 / 120.2 / 127.8 g/L, 약 40 g/L — 모두 원 기록과 일치. 조작 수치 없음.
+
+[WebSearch 질의 12건]
+ 1. biomolecular condensate metabolic channeling P450 redox partner engineering 2026
+ 2. de novo designed orthogonal riboregulators multiplexed cell-free diagnostics six channels crosstalk
+ 3. HDX-MS conformational dynamics prescreening de novo designed enzymes predict activity before assay 2026
+ 4. head-to-head benchmark comparison prime editing large insertion bridge recombinase serine recombinase same cell lines 2026
+ 5. scale-down simulator oscillating dissolved oxygen predicts large scale bioreactor performance strain selection study
+ 6. ribosome self-synthesis PURE system in vitro 30S reconstitution self-replication 2026
+ 7. "ribosome self-replication" in vitro reconstitution published Ueda 2023 2024 outside living cell
+ 8. cell-free expression correlation with in vivo expression solubility designed proteins benchmark dataset 2026
+ 9. three-member synthetic microbial consortium long-term ratio stability mutual cross-feeding recombinase cell fate branching 2026
+10. protein binder design benchmark simple baselines nearest neighbor native sequence outperform generative models 2026
+11. droplet microfluidics functional screening consortia polyurethane nylon polyamide degrading enzymes fluorogenic substrate
+12. designed allosteric protein switch performance intracellular reducing environment design rules cysteine 2026
+13. distal mutations enzyme activity mechanism hydrogen deuterium exchange systematic comparison improved versus non-improved variants 2026
+14. Cas13d dynamic pathway regulation lignin aromatics Corynebacterium fluctuating feedstock RNA-level control 2026
+15. experimental wet-lab validation of computationally designed genetic circuits benchmark cell-free prototyping success rate 2026
+
+[등급 분포] {"verified": 14, "distribution": {"상": 3, "중": 9, "하": 2}}
+  상: IDEA-01(16), IDEA-04(17), IDEA-11(17)
+  하: IDEA-06(9, prior_art_exists), IDEA-07(8, prior_art_exists)
+  나머지 9건 중.
+
+[auto_low_flags] prior_art_exists 2건. nonexistent_citation / unverified_number / claimed_unread_fulltext 는 0건.
+
+[후처리] verify.py 최초 실행 시 원장에 항목이 2배로 기록되어(28행), 원장을 비우고 1회 재실행함. 최종 data/kb/verification.jsonl = 14행, 중복 없음. 결과 동일: {"verified": 14, "distribution": {"상": 3, "중": 9, "하": 2}}
