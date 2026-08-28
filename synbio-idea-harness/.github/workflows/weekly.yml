@@ -1,0 +1,77 @@
+name: SynBio 주간 실행
+
+# 매주 월요일 오전 9시(Asia/Seoul) = UTC 00:00
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "실행 모드"
+        required: false
+        default: "auto"
+        type: choice
+        options: [auto, bootstrap, incremental]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: synbio-idea-harness
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 규칙 1 — 오늘 날짜 확인
+        run: |
+          date -u +"%Y-%m-%d %H:%M:%S UTC"
+          date +"%Y-%m-%d %A"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: synbio-idea-harness/requirements.txt
+
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+
+      - name: 한글 폰트 설치 (실패해도 계속 진행)
+        continue-on-error: true
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-nanum fonts-noto-cjk
+
+      - name: 날짜 확인 모듈 실행
+        run: python3 scripts/check_date.py github_actions_runner
+
+      - name: 파이프라인 실행
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SIH_SMTP_PASSWORD: ${{ secrets.SIH_SMTP_PASSWORD }}
+          SIH_SLACK_WEBHOOK: ${{ secrets.SIH_SLACK_WEBHOOK }}
+        run: python3 scripts/run_weekly.py --mode "${{ inputs.mode || 'auto' }}"
+
+      - name: 보고서 아티팩트 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synbio-report-${{ github.run_number }}
+          path: |
+            synbio-idea-harness/reports/**
+            synbio-idea-harness/logs/**
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: 지식베이스 변경분 커밋
+        if: always()
+        run: |
+          git config user.name "synbio-idea-harness"
+          git config user.email "actions@github.com"
+          git add -A data state reports logs
+          git diff --staged --quiet || git commit -m "주간 실행 결과 ($(date +%Y-%m-%d))"
+          git push || echo "푸시할 변경분이 없거나 푸시에 실패했습니다."

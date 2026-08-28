@@ -1,0 +1,104 @@
+# 합성생물학 주제어 사전 (한/영). 1단계 스크리닝 관련성 점수 계산에 사용.
+# core: 하나만 걸려도 강한 신호 (가중치 3)
+# supporting: 보조 신호 (가중치 1)
+# exclude: 걸리면 감점 (가중치 -2) — 동음이의어로 인한 오탐 방지
+
+core:
+  - {en: "synthetic biology", ko: "합성생물학"}
+  - {en: "metabolic engineering", ko: "대사공학"}
+  - {en: "protein engineering", ko: "단백질공학"}
+  - {en: "enzyme engineering", ko: "효소공학"}
+  - {en: "directed evolution", ko: "지향적 진화"}
+  - {en: "genetic circuit", ko: "유전자회로"}
+  - {en: "gene circuit", ko: "유전자회로"}
+  - {en: "cell-free", ko: "무세포"}
+  - {en: "cell free expression", ko: "무세포 발현"}
+  - {en: "biofoundry", ko: "바이오파운드리"}
+  - {en: "synthetic genome", ko: "합성유전체"}
+  - {en: "minimal genome", ko: "최소유전체"}
+  - {en: "de novo protein design", ko: "신규 단백질 설계"}
+  - {en: "protein design", ko: "단백질 설계"}
+  - {en: "biosensor", ko: "바이오센서"}
+  - {en: "microbial cell factory", ko: "미생물 세포공장"}
+  - {en: "chassis strain", ko: "섀시 균주"}
+  - {en: "biosynthetic pathway", ko: "생합성 경로"}
+  - {en: "biosynthetic gene cluster", ko: "생합성 유전자 클러스터"}
+
+supporting:
+  - {en: "CRISPR", ko: "크리스퍼"}
+  - {en: "base editing", ko: "염기 교정"}
+  - {en: "prime editing", ko: "프라임 교정"}
+  - {en: "genome editing", ko: "유전체 편집"}
+  - {en: "AlphaFold", ko: "알파폴드"}
+  - {en: "RFdiffusion", ko: "알에프디퓨전"}
+  - {en: "ProteinMPNN", ko: "프로테인엠피엔엔"}
+  - {en: "protein language model", ko: "단백질 언어모델"}
+  - {en: "diffusion model", ko: "확산 모델"}
+  - {en: "machine learning", ko: "기계학습"}
+  - {en: "active learning", ko: "능동 학습"}
+  - {en: "high-throughput screening", ko: "고속 대량 스크리닝"}
+  - {en: "droplet microfluidics", ko: "액적 미세유체"}
+  - {en: "laboratory automation", ko: "실험 자동화"}
+  - {en: "self-driving lab", ko: "자율주행 실험실"}
+  - {en: "design-build-test-learn", ko: "설계-제작-시험-학습"}
+  - {en: "fermentation", ko: "발효"}
+  - {en: "titer", ko: "역가"}
+  - {en: "flux balance analysis", ko: "대사흐름 균형 분석"}
+  - {en: "carbon fixation", ko: "탄소 고정"}
+  - {en: "CO2 fixation", ko: "이산화탄소 고정"}
+  - {en: "methanol assimilation", ko: "메탄올 동화"}
+  - {en: "formate", ko: "포름산"}
+  - {en: "biocatalysis", ko: "생촉매"}
+  - {en: "biocatalyst", ko: "생촉매"}
+  - {en: "new-to-nature", ko: "자연에 없던"}
+  - {en: "non-canonical amino acid", ko: "비천연 아미노산"}
+  - {en: "genetic code expansion", ko: "유전암호 확장"}
+  - {en: "orthogonal translation", ko: "직교 번역"}
+  - {en: "riboswitch", ko: "리보스위치"}
+  - {en: "promoter library", ko: "프로모터 라이브러리"}
+  - {en: "ribosome binding site", ko: "리보솜 결합 부위"}
+  - {en: "logic gate", ko: "논리 게이트"}
+  - {en: "engineered bacteria", ko: "조작 세균"}
+  - {en: "living therapeutic", ko: "생균 치료제"}
+  - {en: "biomanufacturing", ko: "바이오제조"}
+  - {en: "natural product", ko: "천연물"}
+  - {en: "terpenoid", ko: "테르페노이드"}
+  - {en: "polyketide", ko: "폴리케타이드"}
+  - {en: "binder design", ko: "결합체 설계"}
+  - {en: "enzyme cascade", ko: "효소 캐스케이드"}
+  - {en: "PETase", ko: "페타아제"}
+  - {en: "plastic degradation", ko: "플라스틱 분해"}
+
+exclude:
+  - {en: "clinical trial phase III", ko: "3상 임상시험"}
+  - {en: "epidemiology cohort", ko: "역학 코호트"}
+  - {en: "stellar synthesis", ko: "항성 합성"}
+  - {en: "organic total synthesis of natural product without enzyme", ko: "무효소 전합성"}
+
+# 분야 태그 매핑: 키워드가 걸리면 해당 분야 태그를 붙인다
+domain_map:
+  enzyme_engineering:
+    ["directed evolution", "enzyme engineering", "biocatalysis", "biocatalyst",
+     "enzyme cascade", "PETase", "new-to-nature", "plastic degradation"]
+  metabolic_engineering:
+    ["metabolic engineering", "microbial cell factory", "biosynthetic pathway",
+     "biosynthetic gene cluster", "fermentation", "titer", "flux balance analysis",
+     "carbon fixation", "CO2 fixation", "methanol assimilation", "formate",
+     "chassis strain", "terpenoid", "polyketide", "natural product", "biomanufacturing"]
+  protein_engineering:
+    ["protein engineering", "de novo protein design", "protein design",
+     "AlphaFold", "RFdiffusion", "ProteinMPNN", "binder design",
+     "non-canonical amino acid", "genetic code expansion", "orthogonal translation"]
+  genetic_circuits:
+    ["genetic circuit", "gene circuit", "biosensor", "riboswitch", "logic gate",
+     "promoter library", "ribosome binding site", "synthetic genome",
+     "minimal genome", "CRISPR", "base editing", "prime editing", "genome editing",
+     "engineered bacteria", "living therapeutic"]
+  cellfree_biofoundry:
+    ["cell-free", "cell free expression", "biofoundry", "laboratory automation",
+     "self-driving lab", "high-throughput screening", "droplet microfluidics",
+     "design-build-test-learn"]
+  ai_biodesign:
+    ["protein language model", "diffusion model", "machine learning",
+     "active learning", "AlphaFold", "RFdiffusion", "ProteinMPNN",
+     "self-driving lab", "design-build-test-learn"]

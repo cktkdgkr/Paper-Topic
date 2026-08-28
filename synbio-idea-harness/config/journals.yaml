@@ -1,0 +1,84 @@
+# SIH 대상 저널 목록. 이 파일만 수정하면 수집 대상이 바뀐다.
+# issn 은 OpenAlex / Crossref 필터에 그대로 사용된다 (electronic ISSN 우선).
+primary:
+  - name: Science
+    issn: ["0036-8075", "1095-9203"]
+    publisher: AAAS
+  - name: Science Advances
+    issn: ["2375-2548"]
+    publisher: AAAS
+  - name: Nature
+    issn: ["0028-0836", "1476-4687"]
+    publisher: Nature Portfolio
+  - name: Nature Biotechnology
+    issn: ["1087-0156", "1546-1696"]
+    publisher: Nature Portfolio
+  - name: Nature Chemical Biology
+    issn: ["1552-4450", "1552-4469"]
+    publisher: Nature Portfolio
+  - name: Nature Catalysis
+    issn: ["2520-1158"]
+    publisher: Nature Portfolio
+  - name: Nature Communications
+    issn: ["2041-1723"]
+    publisher: Nature Portfolio
+  - name: Nature Methods
+    issn: ["1548-7091", "1548-7105"]
+    publisher: Nature Portfolio
+  - name: Nature Metabolism
+    issn: ["2522-5812"]
+    publisher: Nature Portfolio
+  - name: Nature Microbiology
+    issn: ["2058-5276"]
+    publisher: Nature Portfolio
+  - name: Nature Structural & Molecular Biology
+    issn: ["1545-9993", "1545-9985"]
+    publisher: Nature Portfolio
+  - name: Nature Chemical Engineering
+    issn: ["2948-1198"]
+    publisher: Nature Portfolio
+  - name: Nature Synthesis
+    issn: ["2731-0582"]
+    publisher: Nature Portfolio
+  - name: Nature Machine Intelligence
+    issn: ["2522-5839"]
+    publisher: Nature Portfolio
+  - name: Nature Reviews Bioengineering
+    issn: ["2731-6092"]
+    publisher: Nature Portfolio
+  - name: Nature Reviews Molecular Cell Biology
+    issn: ["1471-0072", "1471-0080"]
+    publisher: Nature Portfolio
+  - name: Nature Plants
+    issn: ["2055-0278"]
+    publisher: Nature Portfolio
+  - name: Nature Food
+    issn: ["2662-1355"]
+    publisher: Nature Portfolio
+  - name: Nature Protocols
+    issn: ["1754-2189", "1750-2799"]
+    publisher: Nature Portfolio
+  - name: Communications Biology
+    issn: ["2399-3642"]
+    publisher: Nature Portfolio
+  - name: Communications Chemistry
+    issn: ["2399-3669"]
+    publisher: Nature Portfolio
+  - name: npj Systems Biology and Applications
+    issn: ["2056-7189"]
+    publisher: Nature Portfolio
+
+# 보조 소스: 본문 확보가 어려운 경우의 배경 보강 및 최신성 확보용
+secondary:
+  - name: bioRxiv
+    kind: preprint
+    api: "https://api.biorxiv.org/details/biorxiv/{from}/{to}"
+  - name: PubMed
+    kind: index
+    api: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+  - name: Europe PMC
+    kind: index_fulltext
+    api: "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+  - name: OpenAlex
+    kind: index
+    api: "https://api.openalex.org/works"

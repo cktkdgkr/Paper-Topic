@@ -1,0 +1,110 @@
+# SIH 전역 설정
+project:
+  name: "SynBio Idea Harness"
+  short: "SIH"
+  contact_email: "cktkdgkr@gmail.com"     # Unpaywall / Crossref polite pool 용
+  user_agent: "SynBioIdeaHarness/1.0 (mailto:cktkdgkr@gmail.com)"
+  timezone: "Asia/Seoul"
+
+harvest:
+  bootstrap_lookback_days: 730            # 1회차: 오늘 - 2년
+  incremental_overlap_days: 3             # 증분: 마지막 실행일 - 3일 (안전 마진)
+  screening_cap: 4000                     # 1단계 스크리닝 대상 상한
+  per_journal_cap: 0                      # 0 = 무제한(전수 수집)
+  sort: "publication_date:desc"           # 규칙 2: 항상 최신순
+  request_interval_sec: 0.25              # 예의: 요청 간 0.2초 이상
+  max_retries: 5
+  backoff_base_sec: 2
+
+screening:
+  tier1_min_relevance: 0                  # 전수 처리
+  tier2_min_relevance: 3
+  tier3_min_relevance: 4
+  tier3_recent_months: 12                 # 최근 12개월 내면 관련성 3점도 심층 정독
+
+fulltext:
+  ladder:
+    - unpaywall
+    - europepmc_fulltext
+    - pmc_author_manuscript
+    - preprint_match
+    - core_openaire
+    - supplementary
+    - institutional_proxy
+    - abstract_only
+  preprint_title_similarity: 0.90
+  core_api_key: ""                        # 선택. 비어 있으면 CORE 단계는 공개 검색으로 대체
+  institutional_proxy: ""                 # 예: "https://ezproxy.example.ac.kr/login?url="
+                                          # 비어 있으면 7단계는 건너뛴다 (기본값)
+  forbidden_domains:                      # 저작권 침해 사이트 — 절대 접근 금지
+    - "sci-hub"
+    - "libgen"
+    - "z-lib"
+    - "booksc"
+
+domains:                                  # 6개 분야. weight 는 아이디어 배분 가중치
+  enzyme_engineering:
+    ko: "효소공학"
+    weight: 1.0
+  metabolic_engineering:
+    ko: "대사공학"
+    weight: 1.0
+  protein_engineering:
+    ko: "단백질공학"
+    weight: 1.0
+  genetic_circuits:
+    ko: "유전자회로·조절"
+    weight: 1.0
+  cellfree_biofoundry:
+    ko: "무세포 시스템·바이오파운드리"
+    weight: 1.0
+  ai_biodesign:
+    ko: "인공지능 기반 생물설계"
+    weight: 1.0
+
+ideation:
+  bootstrap_idea_count: [12, 15]          # 1회차
+  weekly_idea_count: [8, 12]              # 증분
+  min_cross_domain: 3                     # 최소 3개는 분야 결합형
+  dedup_similarity_threshold: 0.82        # 기존 ideas.jsonl 과의 유사도 상한
+
+verification:
+  axes: ["evidence_reality", "recency", "novelty", "feasibility", "narrative_accuracy"]
+  max_per_axis: 4
+  high_min_total: 16
+  medium_min_total: 10
+  # '상' 은 총점 16 이상 AND 축1(근거 실재성) 만점(4) 인 경우에만 부여
+  high_requires_axis1_full: true
+
+report:
+  min_glossary_terms: 15
+  idea_pages_each: [1.5, 2.0]
+  pptx_slides: [18, 24]
+  pptx_aspect: "16:9"
+  badge_colors:
+    high: "1E8E3E"      # 초록
+    medium: "E8710A"    # 주황
+    low: "9AA0A6"       # 회색
+  korean_font_candidates:
+    - "Malgun Gothic"
+    - "AppleGothic"
+    - "NanumGothic"
+    - "Noto Sans CJK KR"
+  fallback_font: "Calibri"
+
+notify:
+  channel: "github_issue"                 # github_issue | email | slack
+  github:
+    repo: "cktkdgkr/Paper-Topic"
+    issue_label: "synbio-weekly"
+  email:
+    smtp_host: ""
+    smtp_port: 587
+    username: ""
+    password_env: "SIH_SMTP_PASSWORD"
+    to: "cktkdgkr@gmail.com"
+  slack:
+    webhook_env: "SIH_SLACK_WEBHOOK"
+
+schedule:
+  cron_utc: "0 0 * * 1"                   # 매주 월요일 09:00 Asia/Seoul = 00:00 UTC

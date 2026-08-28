@@ -1,0 +1,17 @@
+{"title": "Machine-learning-guided directed evolution for protein engineering (Nature Methods 2019)", "reason": "발행 2019년으로 조사 창(2024-08-28 이후) 밖", "relevance_score": 2}
+{"title": "Controlling gene expression with deep generative design of regulatory DNA (Nat Commun 2022)", "reason": "발행 2022년으로 조사 창 밖", "relevance_score": 2}
+{"title": "ProLLaMA: A Protein Large Language Model for Multi-Task Protein Language Processing (arXiv 2402.16445)", "reason": "2024-02 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "Reinforcement Learning for Sequence Design Leveraging Protein Language Models (arXiv 2407.03154)", "reason": "2024-07 발행으로 조사 창(2024-08-28) 직전", "relevance_score": 2}
+{"title": "Sequence modeling and design from molecular to genome scale with Evo (bioRxiv 2024.02.27)", "reason": "2024-02 프리프린트로 조사 창 밖 (후속 Evo 2는 포함)", "relevance_score": 2}
+{"title": "'Virtual cells' aim to turn raw data into predictive models (Nature news d41586-026-01731-1)", "reason": "뉴스 기사로 1차 연구 결과가 아님", "relevance_score": 2}
+{"title": "Daily briefing: 'Virtual cell' simulates nearly every chemical (Nature d41586-026-00831-2)", "reason": "데일리 브리핑 뉴스로 1차 연구 아님", "relevance_score": 1}
+{"title": "De novo design of protein structure and function with RFdiffusion (Nature 2023)", "reason": "2023년 발행으로 조사 창 밖 (후속 RFdiffusion3 포함)", "relevance_score": 2}
+{"title": "Generative AI for Controllable Protein Sequence Design: A Survey (arXiv 2402.10516)", "reason": "2024-02 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "ProteinInvBench: Benchmarking Protein Inverse Folding (OpenReview)", "reason": "2023년 NeurIPS 벤치마크로 조사 창 밖", "relevance_score": 2}
+{"title": "The AI Scientist-v2 (arXiv 2504.08066)", "reason": "생물설계가 아닌 일반 ML 연구 자동화로 도메인 적합도 낮음", "relevance_score": 2}
+{"title": "Machine learning for metabolic pathway optimization: A review (2024-01)", "reason": "2024-01 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "Optimizing 5'UTRs for mRNA-delivered gene editing using deep learning (Nat Commun 2024-06)", "reason": "2024-06 발행으로 조사 창(2024-08-28) 직전", "relevance_score": 2}
+{"title": "A 5' UTR Language Model (arXiv 2310.03281)", "reason": "2023-10 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "Modern Bayesian Experimental Design (arXiv 2302.14545)", "reason": "2023 발행으로 조사 창 밖", "relevance_score": 1}
+{"title": "AI4Research: A Survey of Artificial Intelligence for Scientific Research (arXiv 2507.01903)", "reason": "일반 과학 연구 자동화 서베이로 생물설계 도메인 특이성 낮음", "relevance_score": 2}
+{"title": "Exploring Benchmarks for Self-Driving Labs using Color Matching (arXiv 2310.00510)", "reason": "2023 발행 및 화학 색맞춤 벤치마크로 도메인 부적합", "relevance_score": 1}
