@@ -287,6 +287,9 @@ def main() -> int:
     ap.add_argument("--mode", choices=["bootstrap", "incremental", "auto"], default="auto")
     ap.add_argument("--ingest-shards", action="store_true",
                     help="대체 경로 산출물(shard) 병합")
+    ap.add_argument("--rebuild", action="store_true",
+                    help="병합 전에 papers.jsonl 을 비운다. shard 를 권위 있는 원본으로 "
+                         "삼아 정정 내용을 확실히 반영할 때 쓴다.")
     args = ap.parse_args()
 
     info = check_date.assert_checked("A1_harvester")   # 규칙 1
@@ -304,6 +307,9 @@ def main() -> int:
     S.log("A1_harvester", f"mode={mode} window={date_from}~{date_to} (종료일=오늘, 하드코딩 아님)")
 
     if args.ingest_shards:
+        if args.rebuild and os.path.exists(S.PAPERS_PATH):
+            os.remove(S.PAPERS_PATH)
+            S.log("A1_harvester", "--rebuild: papers.jsonl 을 비우고 shard 로 재구축한다")
         rows = ingest_shards()
         stats = S.merge_papers(rows)
         S.log("A1_harvester", f"대체 경로 shard 병합: {stats}")

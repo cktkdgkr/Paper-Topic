@@ -1,0 +1,65 @@
+=== SIH agent A1A2A3-ai_biodesign run log ===
+RULE 1 date verification: `date -u` -> 2026-08-28 07:03:10 UTC ; `date` -> 2026-08-28 Friday. No remembered date used.
+Date window processed: 2024-08-28 -> 2026-08-28, newest-first (2026 -> 2025 -> late 2024).
+
+WebSearch queries issued: 20 (budget cap 26, under budget).
+  1 protein language model 2026 design [allowed_domains=nature.com]
+  2 genome language model Evo 2026 generative genome design
+  3 generative design regulatory DNA sequence 2026 deep learning promoter enhancer
+  4 machine learning guided directed evolution 2026 protein fitness
+  5 AI agent autonomous scientific discovery biology laboratory 2026
+  6 biological foundation model virtual cell 2026 [allowed_domains=nature.com]
+  7 inverse folding model protein sequence design 2026 benchmark
+  8 diffusion model de novo biomolecule design 2026 RFdiffusion binder
+  9 AI protein design biosecurity screening biosecurity risk 2026 nucleic acid synthesis
+ 10 closed-loop design-build-test-learn machine learning biofoundry 2026 self-driving lab
+ 11 Bayesian optimization active learning experimental design metabolic pathway 2026
+ 12 RNA language model design 2026 mRNA UTR ribozyme deep learning
+ 13 deep learning enzyme function prediction 2026 new reaction annotation model
+ 14 single-cell foundation model perturbation prediction fails simple baseline 2026 critique
+ 15 reinforcement learning genetic circuit design automated 2026 synthetic biology
+ 16 2026 machine learning protein engineering [allowed_domains=nature.com]
+ 17 AI designed protein experimental success rate wet lab validation gap 2026
+ 18 structure prediction model 2026 Boltz open source AlphaFold3 co-folding
+ 19 LLM agent metabolic engineering strain design automation 2026
+ 20 2026 AI biological design [allowed_domains=science.org]
+
+Papers: seen=112, kept=85 (relevance_score >= 3), excluded=27.
+Tier distribution: tier3=65, tier2=20, tier1=0.
+access_level distribution: abstract_only=85 (100%).
+  HONESTY NOTE: an initial draft marked 51 records preprint_fulltext and 4 open_fulltext.
+  Since curl/WebFetch are blocked by the egress proxy, no full text (preprint or OA) was
+  actually read in this run - only WebSearch result snippets and public abstracts.
+  All 85 records were therefore corrected down to access_level="abstract_only" and
+  fulltext_route was rewritten to state the blocked-egress limitation explicitly.
+doi_status distribution: derived_from_url=73, explicit=6, not_resolved=6.
+  Zero DOIs fabricated. 6 records where the DOI could not be derived confidently from the
+  URL (ScienceDirect PII URLs, PMC-only identifiers) were recorded as doi=null /
+  doi_status="not_resolved" rather than guessed.
+Duplicate titles in shard: 0.
+
+Retries / failures / workarounds:
+ - EARLIER INTERRUPTION: a previous attempt of this same agent task was killed by a rate
+   limit before any file was written; all of its work was lost. Workaround applied this
+   run: write OUTPUT 1 incrementally in 5 append-only batches (15 / 18 / 18 / 19 / 15
+   records) immediately after each search batch, via an append helper script, so an
+   interruption would cost at most one batch. No interruption occurred this run.
+ - NETWORK: curl and WebFetch are blocked for all external hosts by the egress proxy
+   (pre-established; not re-tested per instructions). WebSearch was the only retrieval
+   channel used. Fallback recorded in every record's fulltext_route field.
+ - DOI DERIVATION: ScienceDirect PII URLs and NCBI PMC URLs carry no derivable DOI. Three
+   approaches were considered (URL pattern derivation, literal DOI in snippet, publisher
+   metadata via WebFetch - the last unavailable). Fallback used: doi=null with
+   doi_status="not_resolved" and the limitation stated in the record's `limitation` field.
+ - SEARCH ENGINE noise: several results were news/briefing pages (Nature d41586 items),
+   vendor/blog pages (Boltz product pages, Drug Target Review) and a USPTO patent. These
+   are not primary literature and were routed to OUTPUT 3 with explicit reasons rather
+   than being recorded as papers.
+ - WINDOW EDGE: items dated 2024-02..2024-08 (e.g. arXiv 2408.06391, 2407.03154, Evo 1
+   preprint) fall just outside the 2024-08-28 window start and were excluded with the
+   date as the stated reason; their in-window successors (Evo 2, MULTI-evolve) were kept.
+
+Outputs written:
+ data/kb/shards/ai_biodesign.jsonl            (85 lines, all valid JSON)
+ data/kb/analysis/ai_biodesign.json           (7 bottlenecks, 7 cross_links, 5 saturated_topics, 4 conflicts, 8 top_papers)
+ data/kb/analysis/ai_biodesign_excluded.json  (27 excluded; counts seen=112 kept=85 excluded=27)

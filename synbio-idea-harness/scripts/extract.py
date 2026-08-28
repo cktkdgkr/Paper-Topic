@@ -65,16 +65,38 @@ def fill_from_abstract(rec: dict) -> list[str]:
     return filled
 
 
+# 확보 경로 설명에 이 표현이 들어 있으면 실제로는 전문을 읽지 않은 것이다
+SNIPPET_MARKERS = ("초록", "스니펫", "snippet", "abstract", "step_8", "요약만")
+
+
 def honesty_check(rec: dict) -> str | None:
-    """access_level 이 실제 확보 경로와 어긋나면 사유 문자열을 돌려준다."""
+    """access_level 이 실제 확보 경로와 어긋나면 사유를 돌려주고 하향 정정한다.
+
+    정직성 규칙에 따라, 의심스러우면 언제나 낮은 쪽으로 내린다.
+    읽지 않은 전문을 읽은 것처럼 남기는 것이 이 파이프라인의 최악의 실패다.
+    """
     lvl = rec.get("access_level")
     route = (rec.get("fulltext_route") or "").lower()
-    if lvl == "open_fulltext" and ("step_8" in route or "abstract_only" in route):
-        return "access_level 이 open_fulltext 인데 확보 경로는 초록 전용이다"
-    if lvl == "preprint_fulltext" and "preprint" not in route:
-        return "access_level 이 preprint_fulltext 인데 프리프린트 경로 기록이 없다"
+
     if lvl not in ("open_fulltext", "preprint_fulltext", "abstract_only"):
-        return f"허용되지 않은 access_level 값: {lvl}"
+        rec["access_level"] = "abstract_only"
+        return f"허용되지 않은 access_level 값 {lvl} → abstract_only 로 정정했다"
+
+    if lvl == "abstract_only":
+        return None
+
+    # 전문을 읽었다고 주장하는데 경로 설명이 초록·스니펫 수준이면 하향 정정한다
+    if any(m in route for m in SNIPPET_MARKERS):
+        rec["access_level"] = "abstract_only"
+        rec["access_level_corrected_from"] = lvl
+        return (f"access_level 이 {lvl} 였으나 확보 경로 설명이 초록·스니펫 수준이다. "
+                "실제로 읽은 범위에 맞추어 abstract_only 로 정정했다.")
+
+    if lvl == "preprint_fulltext" and "preprint" not in route:
+        rec["access_level"] = "abstract_only"
+        rec["access_level_corrected_from"] = lvl
+        return ("access_level 이 preprint_fulltext 인데 프리프린트 경로 기록이 없다. "
+                "abstract_only 로 정정했다.")
     return None
 
 

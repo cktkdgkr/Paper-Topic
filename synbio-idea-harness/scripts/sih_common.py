@@ -208,9 +208,15 @@ def merge_papers(new_rows: list[dict], path: str = PAPERS_PATH) -> dict:
             added += 1
         else:
             old = existing[k]
-            # 더 풍부한(전문을 읽은) 판본을 우선한다
+            # 정정이 반영되도록 '더 최근에 추출된 판본'을 우선한다.
+            # 같은 시각이면 더 풍부한(전문을 읽은) 판본을 쓴다.
+            # 이 순서가 중요하다. 순위만 비교하면 access_level 을 낮추는 정정이
+            # 영원히 반영되지 않아, 읽지 않은 논문을 읽은 것처럼 남기게 된다.
             rank = {"open_fulltext": 3, "preprint_fulltext": 2, "abstract_only": 1}
-            if rank.get(r.get("access_level"), 0) > rank.get(old.get("access_level"), 0):
+            newer = str(r.get("extracted_at") or "") > str(old.get("extracted_at") or "")
+            same_time = str(r.get("extracted_at") or "") == str(old.get("extracted_at") or "")
+            richer = rank.get(r.get("access_level"), 0) > rank.get(old.get("access_level"), 0)
+            if newer or (same_time and richer):
                 existing[k] = r
                 updated += 1
     rows = sorted(

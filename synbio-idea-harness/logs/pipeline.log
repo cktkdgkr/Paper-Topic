@@ -8,3 +8,14 @@
 [2026-08-28T07:16:08Z] A6_reporter: 한글 폰트 이름으로 Malgun Gothic 을 지정한다. 이 서버에 설치된 후보: ['NanumGothic', 'Noto Sans CJK KR']. 서버 설치 여부와 무관하게 사용자의 컴퓨터에서 올바르게 표시된다.
 [2026-08-28T07:16:08Z] A6_reporter: PowerPoint 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.pptx (14장, 폰트 Malgun Gothic)
 [2026-08-28T07:16:34Z] A6_reporter: Word 보고서 저장: /home/user/Paper-Topic/synbio-idea-harness/reports/2026-08-28/SynBio_주간보고서_2026-08-28.docx (폰트 Malgun Gothic)
+[2026-08-28T07:27:16Z] A1_harvester: mode=bootstrap window=2024-08-28~2026-08-28 (종료일=오늘, 하드코딩 아님)
+[2026-08-28T07:27:16Z] A1_harvester: 대체 경로 shard 병합: {'total': 349, 'added': 14, 'updated': 0}
+[2026-08-28T07:27:16Z] A2_screener: {"screened_total": 349, "kept": 349, "excluded": 0, "unprocessed_remaining": 0, "tier_distribution": {"3": 306, "2": 43}}
+[2026-08-28T07:27:16Z] A2_extractor: {"tier1": 0, "tier2": 43, "tier3": 306, "filled_from_abstract": 0, "unknown_fields": 0, "honesty_flags": 0, "unprocessed_remaining": 0}
+[2026-08-28T07:27:17Z] A4_ideator: {"brief": "/home/user/Paper-Topic/synbio-idea-harness/data/kb/ideation_brief.json", "papers": 349, "domains_analyzed": 6, "saturated_topics": 26, "target": [12, 15]}
+[2026-08-28T07:28:23Z] A1_harvester: mode=bootstrap window=2024-08-28~2026-08-28 (종료일=오늘, 하드코딩 아님)
+[2026-08-28T07:28:23Z] A1_harvester: --rebuild: papers.jsonl 을 비우고 shard 로 재구축한다
+[2026-08-28T07:28:23Z] A1_harvester: 대체 경로 shard 병합: {'total': 349, 'added': 349, 'updated': 10}
+[2026-08-28T07:28:23Z] A2_screener: {"screened_total": 349, "kept": 349, "excluded": 0, "unprocessed_remaining": 0, "tier_distribution": {"3": 307, "2": 42}}
+[2026-08-28T07:28:23Z] A2_extractor: {"tier1": 0, "tier2": 42, "tier3": 307, "filled_from_abstract": 0, "unknown_fields": 0, "honesty_flags": 7, "unprocessed_remaining": 0}
+[2026-08-28T07:28:31Z] A4_ideator: {"brief": "/home/user/Paper-Topic/synbio-idea-harness/data/kb/ideation_brief.json", "papers": 349, "domains_analyzed": 6, "saturated_topics": 26, "target": [12, 15]}

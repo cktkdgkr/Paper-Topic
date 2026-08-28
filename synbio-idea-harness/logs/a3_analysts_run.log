@@ -1,0 +1,86 @@
+================================================================
+SynBio Idea Harness — A3_analysts 실행 로그
+================================================================
+
+[RULE 1] 날짜 검증 (작업 시작 전 셸에서 실제 확인)
+  명령: date -u +"%Y-%m-%d %H:%M:%S UTC"  ->  2026-08-28 07:03:39 UTC
+  명령: date +"%Y-%m-%d %A"               ->  2026-08-28 Friday
+  기억/추정 날짜 사용 안 함. logs/date_check.log 에 agent=A3_analysts 로 추가 기록함.
+  generated_at 필드 값: 2026-08-28T07:03:39Z
+  date_window: 2024-08-28 ~ 2026-08-28
+
+[RULE 2] 최신 우선 판독
+  모든 샤드를 published_date 내림차순으로 정렬해 읽었고, 2026년 논문을 먼저
+  다룬 뒤 2025년으로 내려갔다. 모든 서술은 샤드 레코드의
+  problem/approach/key_result/novelty/limitation/unanswered_question/reusable_tool
+  필드에서만 도출했으며, 기억에 의한 트렌드 서술은 사용하지 않았다.
+  옛 논문과 최신 논문의 결론이 충돌하는 경우 최신 논문을 우선하고
+  conflicts 필드에 기록했다 (총 12건).
+
+[RULE 3] 미루기 없음
+  5개 도메인 산출물을 이번 실행에서 전부 완성했다. TODO/미구현 없음.
+  폴백 사용 없음(오류 발생하지 않음).
+
+----------------------------------------------------------------
+읽은 샤드 파일과 실제 줄 수 (wc -l 로 검증)
+----------------------------------------------------------------
+  data/kb/shards/enzyme_engineering.jsonl      63 줄
+  data/kb/shards/metabolic_engineering.jsonl   46 줄
+  data/kb/shards/protein_engineering.jsonl     74 줄
+  data/kb/shards/genetic_circuits.jsonl        60 줄
+  data/kb/shards/cellfree_biofoundry.jsonl     42 줄
+  ----------------------------------------------------------
+  합계                                        285 줄
+  각 도메인 JSON 의 papers_analyzed 값은 위 실제 줄 수와 일치함 (자동 검증 통과).
+
+  제외: data/kb/shards/ai_biodesign.jsonl 및 data/kb/analysis/ai_biodesign*.json
+        (다른 에이전트 담당) — 읽지도 쓰지도 않았음.
+
+----------------------------------------------------------------
+도메인별 산출 개수
+----------------------------------------------------------------
+  도메인                  bottlenecks  cross_links  saturated_topics  conflicts  top_papers
+  enzyme_engineering            7            6              4             3          8
+  metabolic_engineering         7            6              4             2          8
+  protein_engineering           7            6              5             3          8
+  genetic_circuits              7            6              4             2          8
+  cellfree_biofoundry           7            6              4             2          8
+
+  요구 조건 대비: bottlenecks 3-7 (충족), cross_links >=4 (충족),
+  saturated_topics >=3 (충족), top_papers 정확히 8 (충족).
+
+----------------------------------------------------------------
+작성한 파일
+----------------------------------------------------------------
+  data/kb/analysis/enzyme_engineering.json
+  data/kb/analysis/metabolic_engineering.json
+  data/kb/analysis/protein_engineering.json
+  data/kb/analysis/genetic_circuits.json
+  data/kb/analysis/cellfree_biofoundry.json
+  logs/a3_analysts_run.log  (본 파일)
+
+----------------------------------------------------------------
+검증 결과
+----------------------------------------------------------------
+  1) 지시된 GHOST_DOIS 검증 스크립트 실행 결과 — 5개 도메인 전부 GHOST_DOIS []
+     enzyme_engineering    papers 63  bottlenecks 7 crosslinks 6 saturated 4  GHOST_DOIS []
+     metabolic_engineering papers 46  bottlenecks 7 crosslinks 6 saturated 4  GHOST_DOIS []
+     protein_engineering   papers 74  bottlenecks 7 crosslinks 6 saturated 5  GHOST_DOIS []
+     genetic_circuits      papers 60  bottlenecks 7 crosslinks 6 saturated 4  GHOST_DOIS []
+     cellfree_biofoundry   papers 42  bottlenecks 7 crosslinks 6 saturated 4  GHOST_DOIS []
+  2) 추가 자체 검증 (스크립트의 검사 범위 밖)
+     - 스키마 키 집합 11개 전부 일치 (5/5 도메인)
+     - conflicts 의 older/newer 참조도 전부 샤드 실재 DOI 또는 샤드 실재 제목 문자열
+       (DOI 가 null 인 논문 1건은 제목 문자열로 인용: "Machine learning for enzyme
+        catalytic activity: current progress and future horizons")
+     - top_papers 8개가 모두 서로 다르고 published_date 내림차순 정렬임을 확인
+     - papers_analyzed == 샤드 실제 줄 수 (5/5 도메인)
+     - date_window 값 5/5 도메인 동일
+
+----------------------------------------------------------------
+WebSearch 사용 여부
+----------------------------------------------------------------
+  WebSearch 호출 0회. WebFetch 호출 0회. curl 등 네트워크 요청 0회.
+  전 작업을 디스크상의 샤드 파일(JSONL)만 읽어 수행했음을 확인함.
+  사용한 도구: Bash(date/wc/python3/git), Read(스크래치패드 덤프 파일), Write(파이썬 생성 스크립트).
+================================================================
