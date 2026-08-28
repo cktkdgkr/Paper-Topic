@@ -476,7 +476,7 @@ def write_idea(doc, idea, v, cfg):
 
 def main() -> int:
     info = check_date.assert_checked("A6_reporter_docx")   # 규칙 1
-    today, weekday = info["today"], info["weekday"]
+    today, weekday = info["today"], info.get("weekday_ko") or info["weekday"]
     out_dir = os.path.join(S.REPORTS_DIR, today)
     out_path = os.path.join(out_dir, f"SynBio_주간보고서_{today}.docx")
     build(today, weekday, out_path)

@@ -15,3 +15,13 @@
 {"title": "Modern Bayesian Experimental Design (arXiv 2302.14545)", "reason": "2023 발행으로 조사 창 밖", "relevance_score": 1}
 {"title": "AI4Research: A Survey of Artificial Intelligence for Scientific Research (arXiv 2507.01903)", "reason": "일반 과학 연구 자동화 서베이로 생물설계 도메인 특이성 낮음", "relevance_score": 2}
 {"title": "Exploring Benchmarks for Self-Driving Labs using Color Matching (arXiv 2310.00510)", "reason": "2023 발행 및 화학 색맞춤 벤치마크로 도메인 부적합", "relevance_score": 1}
+{"title": "Functional annotation of enzyme-encoding genes using deep learning with transformer layers (Nat Commun 2023, DeepECtransformer)", "reason": "2023년 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "Autoregressive Enzyme Function Prediction with Multi-scale Multi-modality Fusion (arXiv 2408.06391)", "reason": "2024-08 초 발행으로 조사 창(2024-08-28) 직전", "relevance_score": 2}
+{"title": "Machine Learning for Protein Engineering (arXiv 2305.16634)", "reason": "2023 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "Generation of protein sequences using machine learning techniques (USPTO 특허)", "reason": "특허 문서로 학술 논문이 아님", "relevance_score": 1}
+{"title": "Inverse Design in Distributed Circuits Using Single-Step Reinforcement Learning (arXiv 2506.08029)", "reason": "전자회로 대상으로 생물설계 도메인 아님", "relevance_score": 1}
+{"title": "Boltz-1 / Boltz-2 (MIT Jameel Clinic 및 boltz.bio 공지 페이지)", "reason": "기관 블로그/제품 페이지로 동료심사 논문 레코드가 아님 (DOI 유도 불가, 날조 방지 위해 제외)", "relevance_score": 3}
+{"title": "Protein Discovery with Discrete Walk-Jump Sampling (arXiv 2306.12360)", "reason": "2023-06 발행으로 조사 창 밖", "relevance_score": 2}
+{"title": "International AI Safety Report (arXiv 2501.17805)", "reason": "2026년판(2602.21012)으로 대체된 이전 판 — RULE 2에 따라 신판 채택", "relevance_score": 2}
+{"title": "Biological Engineering: What does it mean? Where does it (need to) go? (arXiv 2510.26525)", "reason": "분야 정의 에세이로 AI 생물설계 기술 내용 희박", "relevance_score": 2}
+{"title": "From leaderboards to lab notebooks (Drug Target Review)", "reason": "업계 매체 기사로 1차 연구가 아님", "relevance_score": 2}

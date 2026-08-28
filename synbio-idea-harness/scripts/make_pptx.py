@@ -39,18 +39,29 @@ def _font(run, size, bold=False, color=INK, font_name=None):
 
 
 def pick_font(cfg) -> str:
-    """사용 가능한 한글 폰트를 고른다. 없으면 기본 폰트로 대체하고 진행한다."""
-    try:
-        import subprocess
-        out = subprocess.run(["fc-list", ":lang=ko", "family"], capture_output=True,
-                             text=True, timeout=15).stdout
-        for cand in cfg["report"]["korean_font_candidates"]:
-            if cand.lower() in out.lower():
-                return cand
-    except Exception:  # noqa: BLE001
-        pass
+    """한글 폰트 이름을 고른다.
+
+    파일은 이 서버가 아니라 사용자의 컴퓨터에서 열린다. 따라서 이 서버에 폰트가
+    설치되어 있는지와 무관하게, 설정에 적힌 한글 폰트 이름을 먼저 쓴다.
+    이름을 지정하지 못하는 예외 상황에서만 기본 폰트로 대체하고 진행한다(규칙 3).
+    """
+    cands = cfg["report"]["korean_font_candidates"]
+    if cands:
+        chosen = cands[0]
+        try:
+            import subprocess
+            out = subprocess.run(["fc-list", ":lang=ko", "family"], capture_output=True,
+                                 text=True, timeout=15).stdout
+            local = [c for c in cands if c.lower() in out.lower()]
+            S.log("A6_reporter",
+                  f"한글 폰트 이름으로 {chosen} 을 지정한다. "
+                  f"이 서버에 설치된 후보: {local or '없음'}. "
+                  "서버 설치 여부와 무관하게 사용자의 컴퓨터에서 올바르게 표시된다.")
+        except Exception:  # noqa: BLE001 - 확인 실패해도 이름 지정은 그대로 진행
+            S.log("A6_reporter", f"설치 폰트 확인에 실패했으나 {chosen} 이름 지정은 그대로 진행한다")
+        return chosen
     fb = cfg["report"]["fallback_font"]
-    S.log("A6_reporter", f"한글 폰트를 찾지 못해 기본 폰트 {fb} 로 대체하고 진행한다")
+    S.log("A6_reporter", f"한글 폰트 후보가 비어 있어 기본 폰트 {fb} 로 대체하고 진행한다")
     return fb
 
 
@@ -205,7 +216,7 @@ def build(today: str, weekday: str, out_path: str) -> str:
 
     # ---------------------------------------------------- 10-19 아이디어 카드
     bc = cfg["report"]["badge_colors"]
-    for _, idea, v in (high + mid + low)[:12]:
+    for _, idea, v in (high + mid + low)[:10]:   # 전체 18~24장 유지
         g = v.get("grade", "미검증")
         hexc = {"상": bc["high"], "중": bc["medium"], "하": bc["low"]}.get(g, "5F6368")
         s = blank(prs)
@@ -312,7 +323,7 @@ def build(today: str, weekday: str, out_path: str) -> str:
 
 def main() -> int:
     info = check_date.assert_checked("A6_reporter_pptx")   # 규칙 1
-    today, weekday = info["today"], info["weekday"]
+    today, weekday = info["today"], info.get("weekday_ko") or info["weekday"]
     out_path = os.path.join(S.REPORTS_DIR, today, f"SynBio_주간보고서_{today}.pptx")
     build(today, weekday, out_path)
     size = os.path.getsize(out_path)

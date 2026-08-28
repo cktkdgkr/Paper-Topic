@@ -56,10 +56,18 @@ def shell_date() -> dict:
     raise DateCheckError("셸 날짜 확인 3회 모두 실패: " + " | ".join(errors))
 
 
+WEEKDAY_KO = {
+    "Monday": "월요일", "Tuesday": "화요일", "Wednesday": "수요일",
+    "Thursday": "목요일", "Friday": "금요일", "Saturday": "토요일",
+    "Sunday": "일요일",
+}
+
+
 def verify_and_log(agent_name: str) -> dict:
     """날짜를 확인하고 logs/date_check.log 에 기록한 뒤 결과를 돌려준다."""
     info = shell_date()
     info["agent"] = agent_name
+    info["weekday_ko"] = WEEKDAY_KO.get(info["weekday"], info["weekday"])
     info["rule1_ack"] = "규칙 1 준수: 셸에서 실제 날짜를 확인한 뒤 작업을 시작함"
     os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
     line = (
